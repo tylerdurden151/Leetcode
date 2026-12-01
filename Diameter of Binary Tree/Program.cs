@@ -33,6 +33,8 @@ public class TreeNode
 
 public class Solution
 {
+    //Big O(n) time complexity, where n is the number of nodes in the binary tree.
+    // Big O(h) space complexity, where h is the height of the binary tree. This space is used by the recursion stack during the depth-first search (DFS) traversal.
     int diameter = 0;
 
     public int DiameterOfBinaryTree(TreeNode root)
@@ -44,14 +46,20 @@ public class Solution
 
     private int DFS(TreeNode node)
     {
+        // base case: if the node is null, return 0
         if (node == null)
             return 0;
 
+        // recursively find the depth of the left and right subtrees
         int left = DFS(node.left);
         int right = DFS(node.right);
 
+
+        // left + right calculates the path through the current node.
+        // diameter keeps whichever is larger.
         diameter = Math.Max(diameter, left + right);
 
+        // It returns the HEIGHT of the current subtree.
         return 1 + Math.Max(left, right);
     }
 }
