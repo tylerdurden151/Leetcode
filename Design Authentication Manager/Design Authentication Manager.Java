@@ -2,7 +2,7 @@ import java.util.*;
 
 class AuthenticationManager {
     private final int ttl;
-    private final Map<String, Integer> sessionsMap = new LinkedHashMap<>();
+    private final LinkedHashMap<String, Integer> sessionsMap = new LinkedHashMap<>();
 
     public AuthenticationManager(int timeToLive) {
         ttl = timeToLive;
@@ -10,6 +10,8 @@ class AuthenticationManager {
 
     public void generate(String tokenId, int currentTime) {
         removeExpiredTokens(currentTime);
+        // .put() method adds a key-value pair to the map or updates an existing key's value.
+        // same as sessionsMap[tokenId] = currentTime + ttl;
         sessionsMap.put(tokenId, currentTime + ttl);
     }
 
@@ -24,6 +26,7 @@ class AuthenticationManager {
 
     public int countUnexpiredTokens(int currentTime) {
         removeExpiredTokens(currentTime);
+        // Same as return sessionsMap.Count;
         return sessionsMap.size();
     }
 
