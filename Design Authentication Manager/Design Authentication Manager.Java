@@ -28,9 +28,16 @@ class AuthenticationManager {
     }
 
     private void removeExpiredTokens(int currentTime) {
+
+        // Interface for traversing a collection
+        // Big O (1) for hasNext() and next() methods
         Iterator<Integer> iterator = sessionsMap.values().iterator();
 
+        // hasNext() Checks if another element exits
+        // next() Returns the next element in the iteration
+        // we want to traverse the collection and remove expired tokens while traversing it.
         while (iterator.hasNext() && iterator.next() <= currentTime)
+            // removes the entire key-value pair from sessionsMap
             iterator.remove();
     }
 }
