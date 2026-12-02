@@ -14,7 +14,8 @@ class Solution {
                 start = i - (length - 1) / 2;
             }
         }
-
+        // Big difference between C# and Java
+        // Java needs end index not the length of the substring
         return s.substring(start, start + maxLength);
     }
 
