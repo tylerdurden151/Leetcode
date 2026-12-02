@@ -18,9 +18,11 @@ class AuthenticationManager {
     public void renew(String tokenId, int currentTime) {
         removeExpiredTokens(currentTime);
 
+        // attempts to remove the specific token we want to renew from the sessionsMap. 
+        // If that token doesn't exist, exit the function.
         if (sessionsMap.remove(tokenId) == null)
             return;
-
+        // same as sessionsMap[tokenId] = currentTime + ttl;
         sessionsMap.put(tokenId, currentTime + ttl);
     }
 
