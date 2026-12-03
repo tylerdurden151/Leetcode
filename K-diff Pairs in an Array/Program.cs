@@ -38,7 +38,12 @@ public class Solution
         int count = 0;
 
         foreach (int num in nums)
-            map[num] = map.GetValueOrDefault(num) + 1;
+        {
+            if (map.ContainsKey(num))
+                map[num]++;
+            else
+                map[num] = 1;
+        }
 
         foreach (int num in map.Keys)
         {
