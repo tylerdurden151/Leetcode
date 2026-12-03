@@ -8,8 +8,20 @@ class Solution {
         // For every query, we need to count how many 
         // Each log contains [serverId, requestTime]
         // servers received zero requests within the inclusive interval [query - x, query]
-
- 
+        //////////
+        /*
+        n       ->    Total number of servers
+        logs[i][0] -> Server ID
+        logs[i][1] -> Request timestamp
+        x       ->    Time window length parameter
+        queries ->    Times at which we check servers
+        */
+        /*  1. Sort the logs by request time.
+            2. Sort the query indices by query time.
+            3. Add requests entering the sliding window.
+            4. Remove requests leaving the sliding window.
+            5. Subtract active servers from total servers.
+        */
         Arrays.sort(logs, (a, b) -> Integer.compare(a[1], b[1]));
 
         Integer[] order = new Integer[queries.length];
