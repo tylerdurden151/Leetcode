@@ -28,58 +28,53 @@ For queries[1]: Only server with id 3 gets no request in the duration [2,4]
  */
 public class Solution
 {
-    public int[] CountServers(int n, int[][] logs,
-                              int x, int[] queries)
+    public int[] CountServers(int n, int[][] logs, int x, int[] queries)
     {
 
-        Array.Sort(logs, (a, b) => a[1] - b[1]);
+        Array.Sort(logs, (a, b) => a[1].CompareTo(b[1]));
 
-        int[] sorted = (int[])queries.Clone();
-        Array.Sort(sorted);
+        int[] order = new int[queries.Length];
 
-        Dictionary<int, int> active = new();
-        Dictionary<int, int> answers = new();
+        for (int i = 0; i < queries.Length; i++)
+            order[i] = i;
 
-        int left = 0;
-        int right = 0;
+        Array.Sort(order, (a, b) => queries[a] - queries[b]);
 
-        foreach (int time in sorted)
+        int[] count = new int[n + 1];
+        int[] result = new int[queries.Length];
+
+        int left = 0, right = 0, active = 0;
+
+        foreach (int i in order)
         {
+            int time = queries[i];
 
             // Add requests
             while (right < logs.Length && logs[right][1] <= time)
             {
-
                 int server = logs[right][0];
 
-                if (!active.ContainsKey(server))
-                    active[server] = 0;
+                count[server]++;
+                if (count[server] == 1)
+                    active++;
 
-                active[server]++;
                 right++;
             }
 
             // Remove expired requests
             while (left < right && logs[left][1] < time - x)
             {
-
                 int server = logs[left][0];
 
-                active[server]--;
-
-                if (active[server] == 0)
-                    active.Remove(server);
+                count[server]--;
+                if (count[server] == 0)
+                    active--;
 
                 left++;
             }
 
-            answers[time] = n - active.Count;
+            result[i] = n - active;
         }
-
-        int[] result = new int[queries.Length];
-
-        for (int i = 0; i < queries.Length; i++)
-            result[i] = answers[queries[i]];
 
         return result;
     }

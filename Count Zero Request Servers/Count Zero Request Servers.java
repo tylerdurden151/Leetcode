@@ -9,51 +9,49 @@ class Solution {
         // Each log contains [serverId, requestTime]
         // servers received zero requests within the inclusive interval [query - x, query]
 
- Arrays.sort(logs, (a, b) -> a[1] - b[1]);
+ 
+        Arrays.sort(logs, (a, b) -> Integer.compare(a[1], b[1]));
 
-        int[] sorted = queries.clone();
-        Arrays.sort(sorted);
+        Integer[] order = new Integer[queries.length];
 
-        HashMap<Integer, Integer> active = new HashMap<>();
-        HashMap<Integer, Integer> answers = new HashMap<>();
+        for (int i = 0; i < queries.length; i++)
+            order[i] = i;
 
-        int left = 0;
-        int right = 0;
+        Arrays.sort(order, (a, b) -> queries[a] - queries[b]);
 
-        for (int time : sorted) {
+        int[] count = new int[n + 1];
+        int[] result = new int[queries.length];
+
+        int left = 0, right = 0, active = 0;
+
+        for (int i : order) {
+            int time = queries[i];
 
             // Add requests
             while (right < logs.length && logs[right][1] <= time) {
-
                 int server = logs[right][0];
 
-                active.put(server, active.getOrDefault(server, 0) + 1);
+                count[server]++;
+                if (count[server] == 1)
+                    active++;
 
                 right++;
             }
 
             // Remove expired requests
             while (left < right && logs[left][1] < time - x) {
-
                 int server = logs[left][0];
 
-                active.put(server, active.get(server) - 1);
-
-                if (active.get(server) == 0)
-                    active.remove(server);
+                count[server]--;
+                if (count[server] == 0)
+                    active--;
 
                 left++;
             }
 
-            answers.put(time, n - active.size());
+            result[i] = n - active;
         }
 
-        int[] result = new int[queries.length];
-
-        for (int i = 0; i < queries.length; i++)
-            result[i] = answers.get(queries[i]);
-
         return result;
-
     }
 }
