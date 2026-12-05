@@ -22,7 +22,7 @@ class Solution {
             4. Remove requests leaving the sliding window.
             5. Subtract active servers from total servers.
         */
-        Arrays.sort(logs, (a, b) -> Integer.compare(a[1], b[1]));
+        Arrays.sort(logs, (row1, row2) -> Integer.compare(row1[1], row2[1]));
 
         Integer[] order = new Integer[queries.length];
 
